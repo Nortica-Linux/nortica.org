@@ -18,6 +18,16 @@
   --md-typeset-a-color: #076678;
   --md-code-bg-color: #f2e5bc;
   --md-code-fg-color: #3c3836;
+  --md-code-hl-color: #ebdbb2;
+  --md-code-hl-number-color: #8f3f71;
+  --md-code-hl-string-color: #79740e;
+  --md-code-hl-keyword-color: #9d0006;
+  --md-code-hl-function-color: #076678;
+  --md-code-hl-comment-color: #6f6359;
+  --nortica-surface: #f9edcc;
+  --nortica-raised: #fdf6df;
+  --nortica-line: #dfd0aa;
+  --nortica-shadow: 0 6px 20px #3c383608;
   --md-footer-bg-color: #3c3836;
   --md-footer-bg-color--dark: #282828;
 }
@@ -121,7 +131,11 @@
   --md-accent-fg-color: #8ec07c;
   --md-accent-bg-color: #282828;
   --md-typeset-a-color: #83a598;
-  --md-code-bg-color: #1d2021;
+  --md-code-bg-color: #252829;
+  --nortica-surface: #242727;
+  --nortica-raised: #2b2e2d;
+  --nortica-line: #3c4140;
+  --nortica-shadow: 0 6px 20px #00000018;
   --md-code-fg-color: #ebdbb2;
   --md-code-hl-color: #504945;
   --md-code-hl-number-color: #d3869b;
@@ -131,6 +145,19 @@
   --md-code-hl-comment-color: #a89984;
   --md-footer-bg-color: #1d2021;
   --md-footer-bg-color--dark: #1d2021;
+}
+
+/* Theme-aware, original brand-kit artwork. */
+.md-logo img.nortica-logo--dark {
+  display: none;
+}
+
+[data-md-color-scheme="slate"] .md-logo img.nortica-logo--light {
+  display: none;
+}
+
+[data-md-color-scheme="slate"] .md-logo img.nortica-logo--dark {
+  display: inline-block;
 }
 
 /* Header and navigation */
@@ -237,10 +264,21 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .feature-card--linked,
-  .release-card,
-  .issue-card {
-    transition: none;
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .feature-card--linked:hover,
+  .feature-card--linked:focus-within,
+  .release-card:hover,
+  .release-card:focus-within,
+  .issue-card:hover,
+  .issue-card:focus-within {
     transform: none;
   }
 }
@@ -456,5 +494,310 @@
 @media screen and (max-width: 600px) {
   .wiki-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* A quiet desktop-app shell, without changing documentation markup. */
+.md-grid {
+  max-width: 68rem;
+}
+
+.md-header {
+  box-shadow: none;
+}
+
+.md-header__inner {
+  min-height: 3.4rem;
+}
+
+.md-header__title {
+  font-weight: 750;
+  letter-spacing: -.035em;
+}
+
+.md-header__button,
+.md-search__form {
+  border-radius: .65rem;
+}
+
+.md-header__button:hover {
+  opacity: 1;
+  background: color-mix(in srgb, var(--md-primary-fg-color) 12%, transparent);
+}
+
+.md-search__form {
+  background: var(--nortica-surface);
+  border: 1px solid var(--nortica-line);
+  color: var(--md-default-fg-color);
+}
+
+.md-search__input::placeholder {
+  color: var(--md-default-fg-color--light);
+}
+
+.md-search__form .md-search__icon {
+  color: var(--md-default-fg-color--light);
+}
+
+.md-main__inner {
+  margin-top: 2.4rem;
+  margin-bottom: 3rem;
+}
+
+.md-content {
+  min-width: 0;
+}
+
+.md-typeset {
+  line-height: 1.75;
+}
+
+.md-typeset h1 {
+  color: var(--md-default-fg-color);
+  line-height: 1.2;
+}
+
+.md-typeset h2 {
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+
+.md-typeset h3 {
+  font-weight: 650;
+}
+
+.md-typeset a {
+  text-underline-offset: .2em;
+}
+
+.md-typeset a:hover {
+  text-decoration: underline;
+}
+
+.md-typeset .md-button {
+  border: 1px solid var(--nortica-line);
+  border-radius: .65rem;
+  background: var(--nortica-surface);
+  color: var(--md-typeset-a-color);
+  font-size: .75rem;
+  font-weight: 650;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.md-typeset .md-button--primary {
+  background: var(--md-primary-fg-color);
+  border-color: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+}
+
+.md-typeset .md-button:is(:hover, :focus-visible) {
+  background: var(--md-accent-fg-color);
+  border-color: var(--md-accent-fg-color);
+  color: var(--md-accent-bg-color);
+  text-decoration: none;
+}
+
+:where(a, button, input, summary):focus-visible {
+  outline: 2px solid var(--md-primary-fg-color);
+  outline-offset: 4px;
+}
+
+.md-nav__link {
+  border-radius: .4rem;
+}
+
+.md-nav__link--active {
+  font-weight: 700;
+}
+
+.md-sidebar--secondary .md-nav {
+  border-left: 1px solid var(--nortica-line);
+}
+
+.md-nav__title {
+  color: var(--md-default-fg-color--light);
+}
+
+/* The home heading is the hero; no oversized logo or banner. */
+.md-content:has(.hero-copy) h1 {
+  max-width: 19ch;
+  margin: .3rem 0 1.3rem;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -.055em;
+}
+
+.hero-copy {
+  max-width: 42rem;
+  margin-bottom: 2rem;
+  font-size: .95rem;
+}
+
+.md-typeset .hero-copy blockquote {
+  border-left: 2px solid var(--md-primary-fg-color);
+  padding: .2rem 0 .2rem 1rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.hero-copy blockquote p {
+  margin: 0;
+}
+
+.feature-card,
+.release-card,
+.issue-card,
+.shortcut-card,
+.md-typeset .wiki-card {
+  background: var(--nortica-surface);
+  border: 1px solid var(--nortica-line);
+  border-radius: 1rem;
+  box-shadow: var(--nortica-shadow);
+}
+
+.feature-card {
+  border-top: 3px solid var(--md-primary-fg-color);
+}
+
+.feature-card:nth-child(2) {
+  border-top-color: var(--md-accent-fg-color);
+}
+
+.feature-card:nth-child(3) {
+  border-top-color: #b57614;
+}
+
+.feature-card h3 {
+  font-size: .95rem;
+}
+
+.feature-card p {
+  margin-bottom: 0;
+  color: var(--md-default-fg-color--light);
+  font-size: .8rem;
+}
+
+.feature-card--linked:is(:hover, :focus-within),
+.release-card:is(:hover, :focus-within),
+.issue-card:is(:hover, :focus-within) {
+  border-color: var(--md-primary-fg-color);
+  background: var(--nortica-raised);
+  box-shadow: var(--nortica-shadow);
+}
+
+.release-card {
+  padding: 1.5rem;
+}
+
+.md-typeset .release-card h3 {
+  font-family: var(--md-code-font);
+  font-size: 1.15rem;
+}
+
+.release-card > ol {
+  font-size: .8rem;
+}
+
+.issue-state,
+.shortcut-eyebrow {
+  font-family: var(--md-code-font);
+}
+
+.issue-state {
+  align-self: flex-start;
+  padding: .15rem .5rem;
+  background: color-mix(in srgb, var(--md-primary-fg-color) 12%, transparent);
+  border-radius: 1rem;
+}
+
+.md-typeset :not(pre) > code {
+  border-radius: .25rem;
+  padding: .15em .35em;
+}
+
+.md-typeset pre > code {
+  border: 1px solid var(--nortica-line);
+  border-radius: .65rem;
+}
+
+.md-typeset .highlight span.filename {
+  background: var(--nortica-raised);
+  border-color: var(--nortica-line);
+  border-radius: .65rem .65rem 0 0;
+}
+
+.md-typeset .highlight span.filename + pre > code {
+  border-radius: 0 0 .65rem .65rem;
+}
+
+.md-typeset table:not([class]) {
+  background: var(--nortica-surface);
+  border-color: var(--nortica-line);
+  border-radius: .65rem;
+  box-shadow: none;
+}
+
+.md-typeset table:not([class]) th {
+  background: var(--nortica-raised);
+}
+
+.md-typeset table:not([class]) :is(th, td) {
+  border-color: var(--nortica-line);
+}
+
+.md-typeset :is(.admonition, details) {
+  background: var(--nortica-surface);
+  border-radius: .65rem;
+  box-shadow: var(--nortica-shadow);
+}
+
+.md-typeset kbd {
+  background: var(--nortica-raised);
+  color: var(--md-default-fg-color);
+  border-color: var(--nortica-line);
+  box-shadow: 0 2px 0 var(--nortica-line);
+}
+
+.md-footer {
+  background: var(--nortica-surface);
+  color: var(--md-default-fg-color);
+  border-top: 1px solid var(--nortica-line);
+}
+
+.md-footer-meta {
+  background: var(--md-default-bg-color);
+}
+
+.md-copyright,
+.md-copyright__highlight,
+.md-social .md-social__link {
+  color: var(--md-default-fg-color--light);
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary .md-nav--primary > .md-nav__list > .md-nav__item > .md-nav__link {
+    padding: .45rem .6rem;
+    margin: .1rem 0;
+  }
+
+  .md-sidebar--primary .md-nav__link--active {
+    background: color-mix(in srgb, var(--md-primary-fg-color) 12%, transparent);
+  }
+}
+
+@media screen and (max-width: 44.984375em) {
+  .md-header__inner {
+    min-height: 2.8rem;
+  }
+
+  .md-main__inner {
+    margin-top: 1.3rem;
+  }
+
+  .md-content:has(.hero-copy) h1 {
+    font-size: clamp(1.9rem, 8vw, 2.7rem);
+  }
+
+  .release-card {
+    padding: 1.1rem;
   }
 }

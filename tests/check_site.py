@@ -40,13 +40,15 @@ def check(site):
                       else (page.parent / unquote(url.path))).resolve()
             if not target.is_relative_to(site) or not target.exists():
                 errors.append(f"{page.relative_to(site)}: missing local target {link}")
-    for asset in ("media/nortica-horizontal.png", "media/nortica-symbol.png", "media/favicon-32.png"):
+    for asset in ("media/nortica-horizontal.png", "media/nortica-symbol.png", "media/favicon-32.png",
+                  "media/brand-kit-v2/symbol-light.svg", "media/brand-kit-v2/symbol-dark.svg"):
         if not (site / asset).is_file():
             errors.append(f"Missing brand asset: {asset}")
     home = (site / "index.html").read_text() if (site / "index.html").exists() else ""
     if "nortica-banner" in home or "media/nortica-horizontal.png" in home:
         errors.append("Home page must not include the large logo/banner")
-    for expected in ("https://docs.nortica.org/", "media/nortica-symbol.png", "Nortica-Linux/nortica.org"):
+    for expected in ("https://docs.nortica.org/", "media/brand-kit-v2/symbol-light.svg",
+                     "media/brand-kit-v2/symbol-dark.svg", "Nortica-Linux/nortica.org"):
         if expected not in home:
             errors.append(f"Home page missing {expected}")
     for asset in ("theme-preview.css", "theme-preview.js"):

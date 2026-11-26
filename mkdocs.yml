@@ -5,11 +5,15 @@ repo_url: https://github.com/Nortica-Linux/nortica.org
 repo_name: Nortica-Linux/nortica.org
 edit_uri: edit/main/docs/
 
+# Keep the supplied kit notes as a source asset, not a documentation page.
+exclude_docs: |
+  /media/brand-kit-v2/README.md
+
 theme:
   name: material
   language: en
   custom_dir: overrides
-  logo: media/nortica-symbol.png
+  logo: media/brand-kit-v2/symbol-dark.svg
   favicon: media/favicon-32.png
   font: false
   palette:
