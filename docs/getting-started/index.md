@@ -8,11 +8,15 @@ Download the ISO and matching `.iso.sha256`. For split images download all parts
 
 ## 2. Build and verify the ISO
 
-Follow `REASSEMBLE.txt` for split images. In a directory containing only this release, verify the completed ISO.
+For a split image, put the parts and checksum from one build in an empty directory and run
 
 ```bash
-sha256sum -c nortica-live-amd64-*.iso.sha256
+image=$(basename nortica-live-amd64-*.iso.sha256 .sha256)
+cat "$image".part.* > "$image"
+sha256sum -c "$image.sha256"
 ```
+
+For a single ISO skip the `cat` command. Continue only if the checksum passes.
 
 ## 3. Flash the iso to your media:
 ```bash
