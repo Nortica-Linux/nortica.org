@@ -53,6 +53,18 @@ Reproducable on all your systems.
 
 <div class="release-card" markdown>
 
+### [v1.5.0](releases/v1.5.0.md)
+
+Nortica now includes all DebianZFS improvements, an in-place migration, verified updates and Windows clock support.
+
+[[Release notes and migration]](releases/v1.5.0.md)
+ |
+[[Download]](https://github.com/Nortica-Linux/nortica/releases/tag/v1.5.0)
+
+</div>
+
+<div class="release-card" markdown>
+
 ### [v1.0.0](releases/v1.0.0.md)
 
 **Initial Release**

@@ -4,16 +4,14 @@
 
 [https://github.com/Nortica-Linux/nortica/releases](https://github.com/Nortica-Linux/nortica/releases)
 
-> You need the *.iso.part.* files and the checksum-file (SHA256SUMS).
+Download the ISO and matching `.iso.sha256`. For split images download all parts, the checksum and `REASSEMBLE.txt`.
 
+## 2. Build and verify the ISO
 
-## 2. Build and Verify the ISO.
+Follow `REASSEMBLE.txt` for split images. In a directory containing only this release, verify the completed ISO.
+
 ```bash
-# Merge ISO
-cat nortica-live-amd64.iso.part.* > nortica-live-amd64.iso
-
-# Verify checksum
-sha256sum -c SHA256SUMS
+sha256sum -c nortica-live-amd64-*.iso.sha256
 ```
 
 ## 3. Flash the iso to your media:
@@ -28,5 +26,5 @@ sudo dd if=~/Downloads/nortica-live-amd64.iso /dev/sdf status=progress && sync
 1. Boot your new system from the media you installed the iso to.
 2. Connect to Wifi via the Menu from the Topbar if you are not connected via Ethernet.
 3. Super + D to open the App-Menu -> Search for Nortica Install
-4. Walk through the interactive installer.
+4. Walk through the interactive installer. Every selected disk will be erased. If Windows on another disk uses a local hardware clock, choose Windows time after setting your timezone. NTP is enabled either way.
 5. Once its finished, reboot and **enjoy your new System!**
