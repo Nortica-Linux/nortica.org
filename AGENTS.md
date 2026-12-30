@@ -8,3 +8,13 @@
 - Never commit credentials, kubeconfigs, tokens, private keys, private logs or Kubernetes Secret manifests. This repository is public.
 - Run a strict MkDocs build and `python3 tests/check_site.py <site-dir>` before publishing. On the authorized production node, run `./publish.sh` after changes and report failures. Do not attempt production deployment from CI or a contributor machine.
 - Keep the old DebianZFS deployment untouched until explicitly instructed otherwise.
+
+## Website style guide
+
+- Preserve the author's voice exactly, including spelling, punctuation and jokes. Keep visual changes in `docs/assets/extra.css`. Leave Markdown, examples, link labels and page order alone unless the author specifically requests a content edit.
+- Give the homepage heading room to wrap naturally. Keep the quote close to it and First Install as the primary action. Keep the logo in the header.
+- Use the existing system font for reading and the code font for commands, version numbers and short technical labels. Keep body text at the Material default and line height near 1.75.
+- Use the palette variables at the top of the stylesheet. Reserve primary blue for links, focus and primary actions. Use muted ink for secondary text. Check both themes when adding a color.
+- Align sections to the same left edge. Use half-rem increments for spacing, thin rules between feature and release entries, and the shared surface and radius for wiki, shortcut and issue panels. Avoid gradients, floating shadows and decorative badges.
+- Keep releases newest first with a monospace version column on wide screens. Let entries stack on phones. Keep download links individually focusable and command text selectable.
+- Edit the existing component rule when a pattern changes. Check the home page, wiki, shortcuts and a long installation page at phone and desktop widths. Check keyboard focus, text selection and overflow before the build checks above.
